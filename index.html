@@ -194,7 +194,8 @@
   /* ---------- menu ---------- */
   .rounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;margin:30px 0}
   .round{text-align:left;padding:28px 26px;border:0;cursor:pointer;transition:transform .25s;min-height:200px;font-family:inherit}
-  .round:nth-child(1){transform:rotate(-1.2deg)} .round:nth-child(2){transform:rotate(.8deg)} .round:nth-child(3){transform:rotate(-.5deg)}
+  .round:nth-child(1){transform:rotate(-1.2deg)} .round:nth-child(2){transform:rotate(.8deg)} .round:nth-child(3){transform:rotate(-.5deg)} .round:nth-child(4){transform:rotate(.6deg)}
+  @media (min-width:700px){.rounds{grid-template-columns:repeat(2,1fr)}.round{min-height:170px}}
   .round:hover{transform:rotate(0) translateY(-5px)}
   .round .emo{color:var(--red);height:44px}
   .round h3{font-family:'Oranienbaum',serif;font-weight:400;font-size:30px;margin-top:10px;color:var(--ink)}
@@ -380,6 +381,42 @@
   .qopt.shake{animation:shake .5s}
   @media (max-width:1000px){.qzboard{grid-template-columns:repeat(3,1fr)}}
   @media (max-width:700px){.qzboard{grid-template-columns:1fr 1fr}.opts{grid-template-columns:1fr}.qopt{font-size:16px}}
+
+  /* ---------- crowd («Как у всех») ---------- */
+  .crans .ans input{font:700 22px 'PT Sans';margin-top:8px}
+  .crlist{display:grid;gap:7px;margin:22px 0 6px}
+  .critem{position:relative;display:flex;align-items:center;gap:12px;padding:9px 14px;border-radius:8px;overflow:hidden;color:var(--ink);
+    background:rgba(42,28,22,.05);opacity:0;animation:crIn .5s cubic-bezier(.3,1.3,.5,1) both}
+  .critem::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:linear-gradient(90deg,rgba(189,145,82,.35),rgba(189,145,82,.08));z-index:0}
+  .critem.r0{background:rgba(163,50,42,.08);box-shadow:inset 0 0 0 1.5px rgba(163,50,42,.5)}
+  .critem.r0::before{background:linear-gradient(90deg,rgba(163,50,42,.28),rgba(189,145,82,.12))}
+  .critem>*{position:relative;z-index:1}
+  .crn{font-family:'Oranienbaum',serif;font-size:28px;color:var(--red);width:28px;text-align:center}
+  .crt{flex:1;font-weight:700;font-size:18px;display:flex;flex-direction:column}
+  .crt i{font-weight:400;font-size:13.5px;color:var(--ink-2)}
+  .crteams{display:flex;gap:4px}
+  .crteams .d{width:30px;height:30px;font-size:15px}
+  @keyframes crIn{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+  .crfix{font:400 13px 'PT Sans';padding:4px 6px;border-radius:6px;border:1px solid rgba(42,28,22,.3);background:rgba(255,255,255,.6);color:var(--ink);max-width:180px}
+  @media (max-width:700px){.crfix{max-width:120px}.res .nm .diff{display:block}}
+
+  /* ---------- film rounds ---------- */
+  .fmframe{margin:18px auto 6px;max-width:760px;padding:10px 10px 34px;background:#fbf6ea;box-shadow:0 14px 30px rgba(0,0,0,.3);transform:rotate(-.6deg);border:1px solid rgba(42,28,22,.15)}
+  .fmframe img{display:block;width:100%;max-height:44vh;object-fit:contain;background:#1a1512}
+  .fmframe.appear{animation:fadeUp .5s ease both}
+  .fmquote{margin:22px auto 6px;max-width:720px;text-align:center;font-family:'Marck Script',cursive;font-size:clamp(30px,4vw,44px);line-height:1.2;color:var(--red)}
+  .fmquote .en{font-family:'PT Sans';font-size:16px;color:var(--ink-2);opacity:1;margin-top:10px}
+  .fmanswer{margin:18px auto 0;text-align:center;font-family:'Oranienbaum',serif;font-size:clamp(26px,3.6vw,40px);line-height:1.15;color:var(--ink)}
+  .fmanswer small{display:block;font:700 12px 'PT Sans';letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+  .fmanswer .en{font-family:'PT Sans';font-size:15px;color:var(--ink-2);opacity:1;margin-top:6px}
+  .fact b{color:var(--red)}
+  .penalty{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:22px;padding-top:14px;border-top:1px dashed rgba(42,28,22,.2);font-size:12.5px;color:var(--ink-2)}
+  .pen{display:flex;align-items:center;gap:5px;border:1px solid rgba(163,50,42,.35);background:rgba(163,50,42,.05);color:var(--red);font:700 13px 'PT Sans';padding:3px 10px 3px 3px;border-radius:999px;cursor:pointer}
+  .pen .d{width:22px;height:22px;font-size:12px}
+  .pen:hover{background:rgba(163,50,42,.14)}
+  .pen:disabled{opacity:.35;cursor:default}
+  .chip.lose{animation:lose .8s ease}
+  @keyframes lose{30%{transform:scale(.9);border-color:#a3322a;box-shadow:0 0 20px rgba(163,50,42,.7)}}
   /* toast */
   .toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,10px);z-index:30;padding:8px 16px;border-radius:999px;
     background:rgba(24,30,30,.85);border:1px solid var(--gold);color:var(--cream);font-size:14px;opacity:0;transition:.3s;pointer-events:none}
@@ -474,6 +511,9 @@
       </button>
       <button class="round paper" id="openMelody"><span class="tag" id="melodyTag">Играем</span><div class="emo"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 34V10l20-4v24"/><circle cx="13" cy="34" r="5"/><circle cx="33" cy="30" r="5"/></svg></div><h3>Угадай мелодию</h3><p>Классика, песни мира, русские мелодии и свои песни. Торгуемся за число нот!<span class="en" style="font-size:13px">Name that tune: bid on how few notes you need</span></p></button>
       <button class="round paper" id="openQuiz"><span class="tag" id="quizTag">Играем</span><div class="emo"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="6" width="36" height="36" rx="10"/><path d="M19 19a5 5 0 1 1 7 4.6c-1.3.6-2 1.6-2 3V28"/><circle cx="24" cy="34" r="1.2" fill="currentColor"/></svg></div><h3>Викторина</h3><p>Советские фильмы, Новый год по миру, Италия и Греция, новогодний стол. Четыре варианта — один верный!<span class="en" style="font-size:13px">Multiple-choice quiz by topic and difficulty</span></p></button>
+      <button class="round paper" id="openCrowd"><span class="tag" id="crowdTag">Играем</span><div class="emo"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="16" cy="17" r="6"/><circle cx="32" cy="17" r="6"/><path d="M5 38c1-7 5-11 11-11s10 4 11 11M21 38c1-7 5-11 11-11s10 4 11 11"/></svg></div><h3>Как у всех</h3><p>Угадайте самый частый ответ: не умничайте, пишите очевидное!<span class="en" style="font-size:13px">Guess the most common answer — think like everyone</span></p></button>
+      <button class="round paper" id="openKult"><span class="tag" id="kultTag">Играем</span><div class="emo"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="5" y="16" width="38" height="26" rx="3"/><path d="M5 16l4-9 34 0-4 9M15 7l-4 9M25 7l-4 9M35 7l-4 9"/></svg></div><h3>Как снимали культовое кино</h3><p>15 вопросов о том, что происходило за кадром советских фильмов. Кто первый поднял руку — тот и отвечает!<span class="en" style="font-size:13px">Behind the scenes of cult Soviet films — first hand up answers</span></p></button>
+      <button class="round paper" id="openKadr"><span class="tag" id="kadrTag">Играем</span><div class="emo"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="7" y="5" width="34" height="38" rx="2"/><path d="M7 12h34M7 36h34"/><path d="M10 7.5v2M15 7.5v2M20 7.5v2M25 7.5v2M30 7.5v2M35 7.5v2M10 38.5v2M15 38.5v2M20 38.5v2M25 38.5v2M30 38.5v2M35 38.5v2" stroke-linecap="round"/><path d="M20 18l10 6-10 6z" fill="currentColor"/></svg></div><h3>Кинокадр</h3><p>20 заданий: угадайте фильм по кадру, по фразе, по герою — и песню по сцене.<span class="en" style="font-size:13px">Name the film from a still, a quote, a character — and the song from a scene</span></p></button>
     </div>
     <h3 class="sec">Подносы с конфетами<span class="en">Candy trays</span></h3>
     <div class="trays" id="menuTrays"></div>
@@ -505,6 +545,24 @@
     <div class="scores" id="qzScores"></div>
   </div>
   <div id="qzBody" class="wrap" style="display:flex;justify-content:center"></div>
+</section>
+
+<!-- ================= CROWD ================= -->
+<section class="screen" id="scr-crowd">
+  <div class="topbar">
+    <button class="ghost" data-go="menu">← Раунды<small>Rounds</small></button>
+    <div class="scores" id="crScores"></div>
+  </div>
+  <div id="crBody" class="wrap" style="display:flex;justify-content:center"></div>
+</section>
+
+<!-- ================= FILM ROUNDS ================= -->
+<section class="screen" id="scr-film">
+  <div class="topbar">
+    <button class="ghost" data-go="menu">← Раунды<small>Rounds</small></button>
+    <div class="scores" id="fmScores"></div>
+  </div>
+  <div id="fmBody" class="wrap" style="display:flex;justify-content:center"></div>
 </section>
 
 <!-- ================= FINAL ================= -->
@@ -1007,7 +1065,7 @@ function go(name) {
   const scr = $('#scr-' + name); scr.classList.add('active'); scr.scrollTop = 0;
   lookAt = null;
   if (name !== 'melody' && typeof stopMelody === 'function') stopMelody();
-  ({ teams: renderTeams, menu: renderMenu, closest: renderClosest, melody: renderMelody, quiz: renderQuiz, final: renderFinal }[name] || (() => {}))();
+  ({ teams: renderTeams, menu: renderMenu, closest: renderClosest, melody: renderMelody, quiz: renderQuiz, crowd: renderCrowd, film: renderFilm, final: renderFinal }[name] || (() => {}))();
   placeGoat();
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
@@ -1060,7 +1118,9 @@ $('#teamsDone').onclick = () => {
 function renderMenu() {
   renderTrays($('#menuTrays'), true);
   { const S = state.melody, n = S ? Object.keys(S.played).length : 0; $('#melodyTag').textContent = n ? `Сыграно ${n}` : 'Играем · Play';
-    const Z = state.quiz, z = Z ? Object.keys(Z.played).length : 0; $('#quizTag').textContent = z ? `Сыграно ${z}/${QZ.length}` : 'Играем · Play'; }
+    const Z = state.quiz, z = Z ? Object.keys(Z.played).length : 0; $('#quizTag').textContent = z ? `Сыграно ${z}/${QZ.length}` : 'Играем · Play';
+    const C = state.crowd; $('#crowdTag').textContent = !C ? 'Играем · Play' : C.done ? 'Сыграно' : `Вопрос ${C.idx + 1}/${C.order.length}`;
+    for (const r of ['kult', 'kadr']) { const F = state.film && state.film[r]; $('#' + r + 'Tag').textContent = !F || F.idx < 0 ? 'Играем · Play' : F.done ? 'Сыграно' : `${F.idx + 1}/${filmItems(r).length}`; } }
   const c = state.closest;
   $('#closestTag').textContent = !c ? 'Играем · Play' : c.done ? 'Сыграно' : `Вопрос ${c.idx + 1}/${c.order.length}`;
   setTimeout(() => say('Во что сыграем?', 'What shall we play?'), 400);
@@ -1069,6 +1129,9 @@ $('#openClosest').onclick = () => { if (state.closest && state.closest.done) sta
 $('#toFinal').onclick = () => go('final');
 $('#openMelody').onclick = () => go('melody');
 $('#openQuiz').onclick = () => go('quiz');
+$('#openKult').onclick = () => openFilm('kult');
+$('#openKadr').onclick = () => openFilm('kadr');
+$('#openCrowd').onclick = () => { if (state.crowd && state.crowd.done) state.crowd = null; go('crowd'); };
 
 /* =====================================================================
    "КТО БЛИЖЕ?" — QUESTIONS (RU / EN)
@@ -2286,6 +2349,436 @@ function renderQzReveal(body, q) {
   $('#qzBack').onclick = () => { S.cur = null; save(); renderQuiz(); };
   if (won) { setTimeout(() => { flyCandies($('#qzRight'), r.team, won, 0, '#qzScores'); fanfare(); confetti(110); hop(); announceTrays(2600); }, 250); say('Правильно!', 'Correct!'); }
   else if (!t) { sad(); say('Ничего, в следующий раз!', 'Never mind, next time!'); }
+}
+
+/* =====================================================================
+   «КАК У ВСЕХ» — guess the most common answer (Noillirk-style)
+   ===================================================================== */
+// each answer: [ru, en, stems...]; stems are lowercase fragments (RU and EN) used to match typed answers
+const CROWD = [
+  { id: 'salad', ru: 'Назовите новогодний салат', en: 'Name a New Year salad', a: [
+    ['Оливье', 'Olivier', 'оливь', 'olivi', 'olivie', 'русск', 'russian', 'столичн'], ['Селёдка под шубой', 'Herring under a fur coat', 'шуб', 'селед', 'сельд', 'herring', 'fur coat'],
+    ['Мимоза', 'Mimosa', 'мимоз', 'mimosa'], ['Крабовый', 'Crab stick salad', 'краб', 'crab'], ['Винегрет', 'Vinegret (beet salad)', 'винегр', 'vinegr', 'beet'], ['Цезарь', 'Caesar', 'цезар', 'caesar', 'cesar'] ] },
+  { id: 'tree', ru: 'Что вешают на ёлку?', en: 'What do you hang on the Christmas tree?', a: [
+    ['Шары', 'Baubles', 'шар', 'ball', 'baubl'], ['Гирлянду', 'Lights', 'гирлянд', 'огонь', 'огоньк', 'light', 'garland'], ['Мишуру и дождик', 'Tinsel', 'мишур', 'дождик', 'tinsel'],
+    ['Звезду', 'A star', 'звезд', 'star'], ['Игрушки', 'Ornaments', 'игрушк', 'ornament', 'toy'], ['Конфеты', 'Candies', 'конфет', 'candy', 'candie', 'сладост'] ] },
+  { id: 'film', ru: 'Назовите советский новогодний фильм', en: 'Name a Soviet New Year film', a: [
+    ['Ирония судьбы', 'The Irony of Fate', 'ирони', 'с легким паром', 'irony'], ['Карнавальная ночь', 'Carnival Night', 'карнавал', 'carnival'], ['Морозко', 'Jack Frost (Morozko)', 'морозко', 'morozko', 'jack frost'],
+    ['Чародеи', 'The Magicians', 'чароде', 'magician'], ['Джентльмены удачи', 'Gentlemen of Fortune', 'джентльм', 'gentlem'], ['Иван Васильевич меняет профессию', 'Ivan Vasilievich', 'иван васил', 'ivan'] ] },
+  { id: 'drink', ru: 'Что пьют в новогоднюю ночь?', en: 'What do people drink on New Year’s Eve?', a: [
+    ['Шампанское', 'Champagne', 'шампан', 'шампус', 'игрист', 'champag', 'prosecco', 'просекко', 'sparkling'], ['Вино', 'Wine', 'вино', 'вина', 'wine'], ['Водку', 'Vodka', 'водк', 'vodka'],
+    ['Сок', 'Juice', 'сок', 'juice'], ['Лимонад, газировку', 'Soda', 'лимонад', 'газиров', 'кол', 'soda', 'coke', 'cola', 'lemonade'], ['Глинтвейн', 'Mulled wine', 'глинтв', 'mulled'] ] },
+  { id: 'smell', ru: 'Чем пахнет Новый год?', en: 'What does New Year smell like?', a: [
+    ['Мандаринами', 'Tangerines', 'мандарин', 'tanger', 'mandarin', 'clement', 'апельсин', 'orange'], ['Ёлкой, хвоей', 'Pine tree', 'елк', 'ель', 'хво', 'сосн', 'pine', 'fir', 'tree'], ['Корицей', 'Cinnamon', 'кориц', 'cinnamon'],
+    ['Выпечкой, печеньем', 'Baking, cookies', 'выпеч', 'печень', 'пирог', 'cookie', 'baking', 'gingerbread', 'имбир'], ['Бенгальскими огнями', 'Sparklers', 'бенгал', 'хлопуш', 'салют', 'фейерв', 'sparkl', 'firework'], ['Снегом', 'Snow', 'снег', 'мороз', 'snow', 'frost'] ] },
+  { id: 'gift', ru: 'Что чаще всего дарят на Новый год?', en: 'What is the most common New Year gift?', a: [
+    ['Сладости', 'Sweets', 'сладост', 'конфет', 'шоколад', 'sweet', 'chocolate', 'candy'], ['Косметику и парфюм', 'Cosmetics & perfume', 'косметик', 'парфюм', 'духи', 'perfume', 'cosmetic', 'гель'],
+    ['Носки', 'Socks', 'носк', 'sock'], ['Деньги', 'Money', 'деньг', 'конверт', 'money', 'cash'], ['Гаджеты', 'Gadgets', 'гаджет', 'телефон', 'наушник', 'phone', 'gadget', 'headphone'], ['Книги', 'Books', 'книг', 'book'] ] },
+  { id: 'sport', ru: 'Назовите зимний вид спорта', en: 'Name a winter sport', a: [
+    ['Лыжи', 'Skiing', 'лыж', 'ski'], ['Коньки', 'Ice skating', 'коньк', 'фигурн', 'skat'], ['Хоккей', 'Hockey', 'хокке', 'hockey'],
+    ['Сноуборд', 'Snowboarding', 'сноуборд', 'snowboard'], ['Санки', 'Sledging', 'санк', 'санях', 'sled', 'toboggan'], ['Биатлон', 'Biathlon', 'биатлон', 'biathlon'] ] },
+  { id: 'midnight', ru: 'Что делают под бой курантов?', en: 'What do people do as the clock strikes midnight?', a: [
+    ['Загадывают желание', 'Make a wish', 'желани', 'загад', 'wish'], ['Чокаются шампанским', 'Clink glasses', 'чока', 'пьют', 'бокал', 'toast', 'clink', 'cheers', 'drink'],
+    ['Обнимаются и целуются', 'Hug and kiss', 'обним', 'целу', 'hug', 'kiss'], ['Кричат «Ура!»', 'Shout “Hooray!”', 'ура', 'крич', 'shout', 'cheer', 'hooray'],
+    ['Сжигают записку с желанием', 'Burn a wish note', 'записк', 'сжиг', 'бумажк', 'пепел', 'note', 'burn'], ['Считают удары', 'Count the chimes', 'счита', 'count'] ] },
+  { id: 'table', ru: 'Что едят в новогоднюю ночь — кроме салатов?', en: 'What do people eat on New Year’s Eve — besides salads?', a: [
+    ['Бутерброды с икрой', 'Caviar sandwiches', 'икр', 'бутерброд', 'caviar'], ['Мандарины', 'Tangerines', 'мандарин', 'tanger', 'mandarin'], ['Холодец', 'Aspic (kholodets)', 'холод', 'студен', 'aspic', 'jelly'],
+    ['Курицу или утку', 'Chicken or duck', 'куриц', 'утк', 'гус', 'chicken', 'duck', 'goose', 'turkey', 'индейк'], ['Торт', 'Cake', 'торт', 'cake', 'наполеон'], ['Нарезку', 'Cold cuts', 'нарезк', 'колбас', 'сыр', 'cold cut', 'cheese', 'salami'] ] },
+  { id: 'hero', ru: 'Назовите новогоднего персонажа', en: 'Name a New Year character', a: [
+    ['Дед Мороз', 'Ded Moroz (Father Frost)', 'дед мороз', 'деда мороз', 'дедушк', 'дед', 'ded moroz', 'father frost', 'moroz'], ['Снегурочка', 'Snow Maiden', 'снегуроч', 'snow maiden', 'snegurochka'], ['Санта-Клаус', 'Santa Claus', 'санта', 'santa'],
+    ['Снеговик', 'Snowman', 'снегов', 'snowman'], ['Олень', 'Reindeer', 'олен', 'рудольф', 'reindeer', 'rudolph'], ['Гринч', 'The Grinch', 'гринч', 'grinch'] ] },
+  { id: 'jan1', ru: 'Что делают 1 января?', en: 'What do people do on January 1st?', a: [
+    ['Спят', 'Sleep', 'спят', 'спим', 'спать', 'сплю', 'сон', 'sleep', 'отсып', 'nap'], ['Доедают салаты', 'Eat the leftovers', 'доеда', 'еда', 'ед', 'салат', 'leftover', 'eat'], ['Смотрят телевизор', 'Watch TV', 'телевиз', 'фильм', 'смотр', 'tv', 'movie', 'film', 'watch'],
+    ['Гуляют', 'Go for a walk', 'гуля', 'прогул', 'walk'], ['Ходят в гости', 'Visit family', 'гост', 'visit'], ['Убирают квартиру', 'Clean up', 'убира', 'уборк', 'посуд', 'clean', 'dishes'] ] },
+  { id: 'song', ru: 'Назовите новогоднюю песню', en: 'Name a New Year or Christmas song', a: [
+    ['«В лесу родилась ёлочка»', 'A Little Fir Tree Was Born in the Forest', 'в лесу', 'елочк', 'fir tree'], ['Jingle Bells', 'Jingle Bells', 'jingle', 'джингл', 'бубенц'], ['Last Christmas', 'Last Christmas', 'last christ', 'ласт крис'],
+    ['«Пять минут»', 'Five Minutes', 'пять минут', 'five minut'], ['«Новый год к нам мчится»', 'New Year Is Rushing to Us', 'мчится', 'rushing'], ['All I Want for Christmas Is You', 'All I Want for Christmas', 'all i want', 'мэрайя', 'mariah'] ] },
+  { id: 'wish', ru: 'Что чаще всего загадывают на Новый год?', en: 'What do people wish for most at New Year?', a: [
+    ['Здоровья', 'Health', 'здоров', 'health'], ['Счастья', 'Happiness', 'счаст', 'happ'], ['Любви', 'Love', 'любв', 'любов', 'love'],
+    ['Денег', 'Money', 'деньг', 'денег', 'богатств', 'money', 'rich', 'wealth'], ['Путешествий', 'Travel', 'путешеств', 'поездк', 'отпуск', 'travel', 'trip'], ['Новую работу', 'A new job', 'работ', 'карьер', 'job', 'career'] ] },
+  { id: 'color', ru: 'Назовите новогодний цвет', en: 'Name a New Year colour', a: [
+    ['Красный', 'Red', 'красн', 'red'], ['Зелёный', 'Green', 'зелен', 'green'], ['Золотой', 'Gold', 'золот', 'gold'],
+    ['Белый', 'White', 'бел', 'white'], ['Серебряный', 'Silver', 'серебр', 'silver'], ['Синий', 'Blue', 'син', 'голуб', 'blue'] ] },
+];
+const crNorm = s => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[«»"'“”‘’.,!?;:()\-–—]/g, ' ').replace(/\s+/g, ' ').trim();
+function crMatch(q, text) {
+  const g = crNorm(text); if (!g) return -1;
+  for (let r = 0; r < q.a.length; r++) {
+    const [ru, en, ...stems] = q.a[r];
+    if (g === crNorm(ru) || g === crNorm(en)) return r;
+    for (const s of stems) { const n = crNorm(s); if (n.length <= 2 ? g === n || g.split(' ').includes(n) : g.includes(n)) return r; }
+  }
+  return -1;
+}
+const CR_PTS = [2, 1, 1, 0, 0, 0];
+const crState = () => state.crowd;
+
+function renderCrowd() {
+  crStopTimer();
+  renderScores($('#crScores'));
+  const c = crState(), body = $('#crBody');
+  if (!c) return renderCrIntro(body);
+  if (c.done) return renderCrEnd(body);
+  const q = CROWD.find(x => x.id === c.order[c.idx]);
+  if (c.revealed) return renderCrReveal(body, q);
+  renderCrAsk(body, q);
+}
+
+let crCount = 7;
+function renderCrIntro(body) {
+  body.innerHTML = `
+  <div class="qcard paper">
+    <h2>Как у всех<span class="en">Great minds think alike</span></h2>
+    <ul class="rules">
+      <li><b class="n">1</b><div>Здесь нет правильных ответов — нужно угадать <b>самый частый</b>: то, что первым придёт в голову большинству.<span class="en">There are no right answers — guess the most common one, what most people would say first.</span></div></li>
+      <li><b class="n">2</b><div>Каждая команда вписывает один ответ. Можно по-русски или по-английски.<span class="en">Each team types one answer — in Russian or English.</span></div></li>
+      <li><b class="n">3</b><div>Козочка открывает народный рейтинг. Первое место — <b>две конфеты</b>, второе и третье — <b>одна</b>.<span class="en">The Goat reveals the crowd ranking: #1 earns two candies, #2 and #3 earn one.</span></div></li>
+    </ul>
+    <div class="label" style="margin-bottom:10px">Сколько вопросов? <span class="en">How many questions?</span></div>
+    <div class="center" style="margin-bottom:26px"><div class="seg" id="crN">${[5, 7, 10, CROWD.length].map(n => `<button data-n="${n}" class="${n === crCount ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+    <div class="center"><button class="btn" id="crGo">Поехали!<small>Let’s go</small></button></div>
+  </div>`;
+  $('#crN').onclick = e => { const b = e.target.closest('button'); if (!b) return; crCount = +b.dataset.n; $('#crN').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); };
+  $('#crGo').onclick = () => { state.crowd = { order: shuffle(CROWD.map(q => q.id)).slice(0, crCount), idx: 0, guesses: {}, revealed: false, done: false }; save(); hop(); jingle(); renderCrowd(); };
+  setTimeout(() => say('Думайте как все!', 'Think like everyone else!'), 300);
+}
+
+let crTimer = null;
+function crStopTimer() { if (crTimer) { clearInterval(crTimer); crTimer = null; } }
+function renderCrAsk(body, q) {
+  const c = crState();
+  body.innerHTML = `
+  <div class="qcard paper">
+    <div class="qmeta"><span>Вопрос ${c.idx + 1} из ${c.order.length} · Question ${c.idx + 1}/${c.order.length}</span><span>Самый частый ответ · Most common answer</span></div>
+    <div class="progress"><i style="width:${(c.idx / c.order.length) * 100}%"></i></div>
+    <div class="qru">${esc(q.ru)}</div>
+    <div class="qen">${esc(q.en)}</div>
+    <div class="answers crans">${state.teams.map((t, i) => `
+      <label class="ans" style="--c:${t.color}"><div class="who"><span class="d ball">${ini(t)}</span>${esc(t.name)}</div>
+        <input type="text" placeholder="ответ · answer" data-i="${i}" value="${esc(c.guesses[i] ?? '')}" autocomplete="off" maxlength="40"></label>`).join('')}</div>
+    <div class="qactions">
+      <button class="timer" id="crTimer"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" fill="none" stroke="rgba(42,28,22,.15)" stroke-width="5"/>
+        <circle class="p" cx="27" cy="27" r="23" fill="none" stroke="#a3322a" stroke-width="5" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="0"/></svg>
+        <span class="t" id="crTimerText">30 сек<small>Start timer</small></span></button>
+      <button class="btn gold" id="crReveal">Открыть рейтинг<small>Reveal the ranking</small></button>
+    </div>
+  </div>`;
+  body.querySelectorAll('.ans input').forEach(inp => inp.addEventListener('input', () => { c.guesses[inp.dataset.i] = inp.value; save(); }));
+  $('#crReveal').onclick = () => { crStopTimer(); c.revealed = true; c.awarded = false; c.manual = {}; save(); renderCrowd(); };
+  $('#crTimer').onclick = () => {
+    if (crTimer) return;
+    let left = 30; const ring = $('#crTimer circle.p'), txt = $('#crTimerText');
+    ring.style.transition = 'stroke-dashoffset 1s linear';
+    crTimer = setInterval(() => {
+      left--; if (!document.body.contains(ring)) return crStopTimer();
+      ring.style.strokeDashoffset = 144.5 * (1 - left / 30); txt.innerHTML = `${left} сек<small>seconds left</small>`;
+      if (left <= 5 && left > 0) tick();
+      if (left <= 0) { crStopTimer(); txt.innerHTML = 'Время!<small>Time’s up!</small>'; jingle(); say('Время! Ручки вверх!', 'Time’s up! Pens down!'); hop(); }
+    }, 1000);
+  };
+  lookAt = $('.qru');
+  setTimeout(() => say(...[['Не умничайте — пишите самое очевидное!', 'Don’t be clever — write the obvious!'], ['Что скажет большинство?', 'What would most people say?']][c.idx % 2]), 300);
+}
+
+function crRank(q, i) { const c = crState(); return c.manual && c.manual[i] !== undefined ? c.manual[i] : crMatch(q, c.guesses[i]); }
+function renderCrReveal(body, q) {
+  const c = crState();
+  const ranks = state.teams.map((_, i) => crRank(q, i));
+  body.innerHTML = `
+  <div class="qcard paper">
+    <div class="qmeta"><span>Вопрос ${c.idx + 1} из ${c.order.length} · Question ${c.idx + 1}/${c.order.length}</span><span>Народный рейтинг · Crowd ranking</span></div>
+    <div class="progress"><i style="width:${((c.idx + 1) / c.order.length) * 100}%"></i></div>
+    <div class="qen" style="margin-top:0;text-align:center">${esc(q.ru)}<br>${esc(q.en)}</div>
+    <div class="crlist">${q.a.map(([ru, en], r) => `
+      <div class="critem r${r}" style="--w:${100 - r * 12}%;animation-delay:${(q.a.length - 1 - r) * .45}s">
+        <span class="crn">${r + 1}</span><span class="crt">${esc(ru)}<i>${esc(en)}</i></span>
+        <span class="crteams">${ranks.map((rk, i) => rk === r ? `<span class="d ball" style="--c:${state.teams[i].color}">${ini(state.teams[i])}</span>` : '').join('')}</span>
+      </div>`).join('')}</div>
+    <div class="results">${state.teams.map((t, i) => { const rk = ranks[i], g = c.guesses[i];
+      return `<div class="res ${rk >= 0 && CR_PTS[rk] ? 'win' : ''}" style="--c:${t.color}"><span class="d ball">${ini(t)}</span>
+        <span class="nm">${esc(t.name)} <span class="diff">— ${g ? '«' + esc(g) + '»' : 'нет ответа · no answer'}</span></span>
+        ${c.awarded ? '' : `<select class="crfix" data-i="${i}" title="Поправить вручную / Fix by hand">
+          <option value="-1" ${rk < 0 ? 'selected' : ''}>нет в рейтинге · not ranked</option>
+          ${q.a.map((x, r) => `<option value="${r}" ${rk === r ? 'selected' : ''}>${r + 1}. ${esc(x[0])}</option>`).join('')}</select>`}
+        <span class="pts">${rk >= 0 && CR_PTS[rk] ? '+' + CR_PTS[rk] : ''}</span></div>`; }).join('')}</div>
+    <p class="mnote" style="text-align:center">${c.awarded ? '' : 'Если ответ засчитался неправильно — поправьте в списке.<span class="en">If an answer was matched wrongly, fix it in the list.</span>'}</p>
+    <div class="center" style="margin-top:14px">${c.awarded
+      ? `<button class="btn gold" id="crNext">${c.idx >= c.order.length - 1 ? 'Итоги раунда<small>Round results</small>' : 'Следующий вопрос →<small>Next question</small>'}</button>`
+      : `<button class="btn" id="crAward">Раздать конфеты<small>Hand out candies</small></button>`}</div>
+  </div>`;
+  body.querySelectorAll('.crfix').forEach(s => s.onchange = () => { c.manual = c.manual || {}; c.manual[s.dataset.i] = +s.value; save(); renderCrReveal(body, q); });
+  if (!c.awarded) {
+    setTimeout(() => { bell(1318, 0, .6, .12); say(`Первое место — «${q.a[0][0]}»!`, `Number one: “${q.a[0][1]}”!`, 3500); }, (q.a.length - 1) * 450 + 200);
+    $('#crAward').onclick = () => {
+      const won = {};
+      ranks.forEach((rk, i) => { if (rk >= 0 && CR_PTS[rk]) won[i] = giveCandies(i, CR_PTS[rk]); });
+      c.awarded = true; save(); renderCrReveal(body, q);
+      renderScores($('#crScores'), [], Object.fromEntries(Object.entries(won).map(([i, a]) => [i, a.length])));
+      const keys = Object.keys(won);
+      if (keys.length) { keys.forEach((i, k) => flyCandies(body.querySelector('.critem.r' + ranks[i]) || body, +i, won[i], k * 250, '#crScores')); fanfare(); confetti(100); hop(); announceTrays(2600);
+        say(ranks.includes(0) ? 'Великие умы мыслят одинаково!' : 'Неплохо!', ranks.includes(0) ? 'Great minds think alike!' : 'Not bad!'); }
+      else { sad(); say('Ох, вы слишком оригинальные!', 'Oh, you’re too original!'); }
+    };
+  } else $('#crNext').onclick = () => {
+    if (c.idx >= c.order.length - 1) c.done = true; else { c.idx++; c.revealed = false; c.awarded = false; c.guesses = {}; c.manual = {}; }
+    save(); renderCrowd();
+  };
+}
+
+function renderCrEnd(body) {
+  body.innerHTML = `
+  <div class="qcard paper" style="text-align:center">
+    <h2>Раунд окончен!<span class="en">Round complete!</span></h2>
+    <div class="trays" id="crTrays"></div>
+    <div class="center" style="margin-top:16px">
+      <button class="ghost" id="crAgain">Сыграть ещё раз<small>Play again</small></button>
+      <button class="btn gold" data-go="menu">К раундам →<small>Back to rounds</small></button>
+    </div>
+  </div>`;
+  renderTrays($('#crTrays'), false);
+  $('#crAgain').onclick = () => { state.crowd = null; save(); renderCrowd(); };
+  confetti(140); hop(); say('Вы думаете как все — это комплимент!', 'You think like everyone — that’s a compliment!');
+}
+
+/* =====================================================================
+   FILM ROUNDS from the family's own decks:
+   «Как снимали культовое кино» (15 MC questions) and «Кинокадр» (20 tasks)
+   Rule: whoever raises a hand first answers; right = a candy; shouting out = lose a candy.
+   ===================================================================== */
+const FILM_ROUNDS = {
+  kult: { ru: 'Как снимали культовое кино', en: 'Behind the scenes of cult Soviet films', sub: ['15 вопросов о советских фильмах', '15 questions about Soviet films'] },
+  kadr: { ru: 'Кинокадр', en: 'Film frame', sub: ['20 заданий: кадры, фразы, герои, песни', '20 tasks: stills, quotes, characters, songs'] },
+};
+const KULT = [
+  { ru: 'Что, по легенде, получали актёры за удачную импровизацию на съёмках?', en: 'According to legend, what did actors get for a good improvisation on set?',
+    o: [['Коробку конфет', 'A box of chocolates'], ['Бутылку шампанского', 'A bottle of champagne'], ['Автограф режиссёра', 'The director’s autograph'], ['Деньги', 'Money']], a: 1,
+    f: ['Гайдай объявил, что за каждую удачную импровизацию актёр получит бутылку шампанского. Никулин «заработал» 24 бутылки, а Вицин — ни одной (он был трезвенником).',
+        'Director Leonid Gaidai promised a bottle of champagne for every good improvisation. Yuri Nikulin “earned” 24 bottles, Georgy Vitsin not a single one — he was teetotal.'] },
+  { ru: 'В каком городе снимали «заграничный» Стамбул в «Бриллиантовой руке»?', en: 'In “The Diamond Arm”, which city stood in for “foreign” Istanbul?',
+    o: [['Одесса', 'Odesa'], ['Баку', 'Baku'], ['Ялта', 'Yalta'], ['Тбилиси', 'Tbilisi']], a: 1,
+    f: ['Съёмочная группа обрадовалась, прочитав в сценарии, что поедет за границу. Но снимали всё в Баку — на улице Кичик Гала.',
+        'The crew was thrilled to read they would film abroad — but it was all shot in Baku, on Kichik Gala street.'] },
+  { ru: 'Как изначально звали главного героя, прежде чем он стал Шуриком?', en: 'What was the hero’s original name before he became Shurik?',
+    o: [['Владик', 'Vladik'], ['Саша', 'Sasha'], ['Костя', 'Kostya'], ['Юра', 'Yura']], a: 0,
+    f: ['Владика забраковала цензура: Владик — это Владлен, а Владлен — это Ленин. Руководство посчитало недопустимым, чтобы комедийный персонаж вызывал ассоциации с вождём мирового пролетариата. Так появился Шурик.',
+        'The censors rejected “Vladik”: Vladik is short for Vladlen, and Vladlen comes from “Vladimir Lenin”. A comedy hero couldn’t remind anyone of Lenin — so Shurik was born.'] },
+  { ru: 'Кто изначально должен был сыграть царя и Буншу, но отказался?', en: 'Who was supposed to play the Tsar and Bunsha in “Ivan Vasilievich”, but turned it down?',
+    o: [['Андрей Миронов', 'Andrei Mironov'], ['Леонид Куравлёв', 'Leonid Kuravlyov'], ['Юрий Никулин', 'Yuri Nikulin'], ['Анатолий Папанов', 'Anatoly Papanov']], a: 2,
+    f: ['Никулин отказался из-за занятости в цирке и опасений, что фильм по полузапрещённой пьесе Булгакова «положат на полку». Роль досталась Юрию Яковлеву.',
+        'Nikulin was busy at the circus and feared a film of Bulgakov’s half-banned play would be shelved. The role went to Yuri Yakovlev.'] },
+  { ru: 'Что на самом деле ела Марфушка в сцене с яблоками, потому что яблоки забыли?', en: 'In “Jack Frost” (Morozko), what did Marfushka really eat in the apple scene, because the apples were forgotten?',
+    o: [['Картошку', 'Potatoes'], ['Репу', 'Turnips'], ['Морковь', 'Carrots'], ['Лук', 'Onions']], a: 3,
+    f: ['Яблоки забыли в гостинице, и реквизиторы в спешке положили в корзинку луковицы. Инна Чурикова съела репчатый лук как ни в чём не бывало. А увидев себя в гриме Марфушеньки на экране, расплакалась: «Меня же теперь замуж никто не возьмёт!»',
+        'The apples were left at the hotel, so the props team grabbed onions. Inna Churikova crunched them as if nothing was wrong — and when she saw herself in Marfushka’s make-up on screen, she cried: “Now nobody will ever marry me!”'] },
+  { ru: 'Кто подсказал Рязанову идею фильма «Старики-разбойники»?', en: 'Who gave director Eldar Ryazanov the idea for “Old Robbers”?',
+    o: [['Сосед по больничной палате', 'His hospital roommate'], ['Жена', 'His wife'], ['Юрий Никулин', 'Yuri Nikulin'], ['Случайный прохожий', 'A random passer-by']], a: 0,
+    f: ['На соседней койке в больнице лежал пожилой мужчина: коллеги по прокуратуре почти насильно выпроводили его на пенсию, и это привело его к инфаркту. История перекликалась с мыслями самого Рязанова о старении и страхе оказаться ненужным.',
+        'In hospital, the man in the next bed told him his colleagues had pushed him into retirement against his will — which led to his heart attack. It echoed Ryazanov’s own fears of growing old and being unneeded.'] },
+  { ru: 'Кем по профессии был Михаил Водяной (Попандопуло) до съёмок в кино?', en: 'What did Mikhail Vodyanoy (Popandopulo in “Wedding in Malinovka”) do before films?',
+    o: [['Цирковой клоун', 'Circus clown'], ['Учитель музыки', 'Music teacher'], ['Артист одесской оперетты', 'Odesa operetta star'], ['Инженер', 'Engineer']], a: 2,
+    f: ['Водяной был «королём одесской оперетты» и до «Свадьбы в Малиновке» в кино почти не снимался. Он стал первым артистом оперетты, получившим звание народного артиста СССР.',
+        'He was the “king of Odesa operetta” and had barely acted in films before. He became the first operetta artist named People’s Artist of the USSR.'] },
+  { ru: 'Под каким городом снимали «пустыню» в «Джентльменах удачи»?', en: 'Near which city was the “desert” in “Gentlemen of Fortune” filmed?',
+    o: [['Бухара', 'Bukhara'], ['Самарканд', 'Samarkand'], ['Ашхабад', 'Ashgabat'], ['Душанбе', 'Dushanbe']], a: 1,
+    f: ['Тюремные эпизоды снимали в настоящей колонии строгого режима в Самаркандской области. Женщин из съёмочной группы туда не пустили, а актёров сопровождал вооружённый конвой. Заключённые были рады увидеть любимых актёров, а некоторые даже снялись в массовке.',
+        'The prison scenes were shot in a real high-security prison near Samarkand. Women from the crew weren’t allowed in, and armed guards escorted the actors. The inmates were thrilled — some even appeared as extras.'] },
+  { ru: 'Под кого из актёров изначально писался сценарий «Служебного романа»?', en: 'Which actor was “Office Romance” originally written for?',
+    o: [['Андрея Мягкова', 'Andrei Myagkov'], ['Олега Басилашвили', 'Oleg Basilashvili'], ['Алису Фрейндлих', 'Alisa Freindlich'], ['Светлану Немоляеву', 'Svetlana Nemolyaeva']], a: 2,
+    f: ['Образ строгой начальницы Калугиной создавался под Алису Фрейндлих. По признанию Рязанова, фильм появился во многом потому, что существовала именно эта актриса.',
+        'The strict boss Kalugina was written for Alisa Freindlich. Ryazanov admitted the film exists largely because she did.'] },
+  { ru: 'Кого Гайдай выбрал на роль Остапа Бендера вместо Миронова и Боярского?', en: 'Whom did Gaidai cast as Ostap Bender in “The Twelve Chairs” instead of Mironov and Boyarsky?',
+    o: [['Арчила Гомиашвили', 'Archil Gomiashvili'], ['Сергея Юрского', 'Sergei Yursky'], ['Валентина Гафта', 'Valentin Gaft'], ['Олега Басилашвили', 'Oleg Basilashvili']], a: 0,
+    f: ['На роль пробовались более двухсот актёров. Гайдай узнал о малоизвестном грузинском актёре, который играл Бендера в театре Поти. На пробах 45-летний Гомиашвили сказал, что ему 35, как истинный Остап. Из-за акцента его переозвучили, и актёр несколько лет обижался на Гайдая.',
+        'Over two hundred actors auditioned. Gaidai found a little-known Georgian actor who played Bender on stage in Poti. At 45 he claimed to be 35 — just like Ostap. His voice was dubbed because of his accent, and he sulked at Gaidai for years.'] },
+  { ru: 'Что случилось с актёром в сцене, где его герой падает в воду в «Любовь и голуби»?', en: 'In “Love and Pigeons”, what happened to the actor in the scene where his hero falls into the water?',
+    o: [['Он сломал руку', 'He broke his arm'], ['Он отказался сниматься', 'He refused to film it'], ['Трюк выполнял дублёр', 'A stunt double did it'], ['Его начал душить галстук', 'His tie started to strangle him']], a: 3,
+    f: ['Под водой водолазы должны были снять с героя костюм, чтобы он выплыл в плавках. Во время второго дубля мокрый шёлковый галстук туго затянулся на шее Александра Михайлова, и он не мог вынырнуть. К счастью, водолаз вовремя заметил неладное и перерезал галстук ножом.',
+        'Divers were meant to strip off his suit underwater so he’d surface in swimming trunks. On the second take the wet silk tie tightened around Alexander Mikhailov’s neck and he couldn’t come up. Luckily a diver noticed and cut it with a knife.'] },
+  { ru: 'Как «омолаживали» Алексея Баталова на съёмках «Москва слезам не верит»?', en: 'How did they make Alexei Batalov look younger in “Moscow Does Not Believe in Tears”?',
+    o: [['Компьютерной графикой', 'With computer graphics'], ['Париком и молодёжными джинсами', 'With a wig and young-looking jeans'], ['Специальным гримом', 'With special make-up'], ['С помощью дублёра', 'With a body double']], a: 1,
+    f: ['Баталову было за 50, а его герою Гоше около 40. Парик скрывал лысину, а джинсы создавали молодёжный образ. Кстати, главную роль режиссёр Меньшов не планировал отдавать своей жене Вере Алентовой — но другие актрисы отказались.',
+        'Batalov was over 50, his character Gosha about 40. A wig hid his bald patch and jeans made him look younger. Director Menshov didn’t plan to cast his wife Vera Alentova as the lead either — the others turned it down.'] },
+  { ru: 'Кто из актёров согласился сниматься рядом с тигром, только если между ними поставят стекло?', en: 'Which actor agreed to film next to a tiger only if there was glass between them? (“The Striped Trip”)',
+    o: [['Евгений Леонов', 'Yevgeny Leonov'], ['Алексей Грибов', 'Alexei Gribov'], ['Алексей Смирнов', 'Alexei Smirnov'], ['Иван Дмитриев', 'Ivan Dmitriev']], a: 0,
+    f: ['В сцене в душе Леонов согласился сниматься только за пуленепробиваемым стеклом. Но когда он намылил лицо и закрыл глаза, режиссёр незаметно убрал заслонку. Тигр по-настоящему заинтересовался артистом — и этот неподдельный испуг вошёл в фильм.',
+        'For the shower scene Leonov insisted on bulletproof glass. But while his eyes were shut with soap, the director quietly removed it. The tiger got genuinely curious — and Leonov’s very real fright made it into the film.'] },
+  { ru: 'Как создавали иллюзию зимы, если фильм «Двенадцать месяцев» снимали летом в павильоне?', en: 'How did they create winter for “The Twelve Months”, filmed in a studio in summer?',
+    o: [['Привезли настоящий снег с Севера', 'Brought real snow from the North'], ['Белой тканью и ватой', 'With white cloth and cotton wool'], ['Снег был бумажным, а подснежники — искусственными', 'Paper snow and fake snowdrops'], ['Снег делали холодильные установки', 'Snow from refrigeration machines']], a: 2,
+    f: ['Для снегопада использовали бумажный снег, который, по воспоминаниям актрисы Лианы Жвании, попадал в рот и мешал говорить. Декорации леса намеренно сделали театральными.',
+        'The snowfall was made of paper — actress Liana Zhvania remembered it getting in her mouth while she spoke. The forest sets were deliberately theatrical.'] },
+  { ru: 'Какую деталь к образу Леночки в «Карнавальной ночи» Людмила Гурченко придумала сама?', en: 'Which detail of Lenochka’s look in “Carnival Night” did Lyudmila Gurchenko come up with herself?',
+    o: [['Белую муфту', 'A white muff'], ['Красную шляпку', 'A red hat'], ['Чёрные перчатки', 'Black gloves'], ['Брошь', 'A brooch']], a: 0,
+    f: ['Гурченко настоятельно потребовала беленькую муфточку. На «Мосфильме» её не нашли, и Рязанов позаимствовал муфту у своей жены. Кстати, первые пробы Гурченко провалились — её вернули после случайной встречи с Иваном Пырьевым в коридоре.',
+        'Gurchenko insisted on a little white muff. Mosfilm didn’t have one, so Ryazanov borrowed his wife’s. Her first screen test actually failed — she got the part after bumping into studio boss Ivan Pyryev in a corridor.'] },
+];
+const KADR_BLOCKS = [
+  { ru: 'Угадай фильм по кадру', en: 'Name the film from the still', q: ['Что это за фильм?', 'Which film is this?'] },
+  { ru: 'Угадай фильм по фразе', en: 'Name the film from the quote', q: ['Из какого это фильма?', 'Which film is this line from?'] },
+  { ru: 'Угадай фильм и героя', en: 'Name the film and the character', q: ['Что это за фильм и герой?', 'Which film and which character?'] },
+  { ru: 'Угадай песню по кадру', en: 'Name the song from the scene', q: ['Какая песня звучит в этой сцене?', 'Which song plays in this scene?'] },
+];
+// b = block; img shown in the question (q) or only with the answer (ans)
+const KADR = [
+  { b: 0, img: 'q', ans: ['«Зигзаг удачи»', 'Zigzag of Success'] },
+  { b: 0, img: 'q', ans: ['«Кавказская пленница»', 'Kidnapping, Caucasian Style'] },
+  { b: 0, img: 'q', ans: ['«Полосатый рейс»', 'The Striped Trip'] },
+  { b: 0, img: 'q', ans: ['«Самая обаятельная и привлекательная»', 'The Most Charming and Attractive'] },
+  { b: 0, img: 'q', ans: ['«Не может быть!»', 'It Can’t Be!'] },
+  { b: 1, img: 'ans', quote: ['«Надо, Федя, надо!»', '“Got to, Fedya, got to!”'], ans: ['«Операция „Ы“ и другие приключения Шурика»', 'Operation Y and Shurik’s Other Adventures'] },
+  { b: 1, img: 'ans', quote: ['«Я тётушка Чарли, из Бразилии, где в лесах много-много диких обезьян»', '“I’m Charley’s aunt from Brazil, where there are lots and lots of wild monkeys in the forests”'], ans: ['«Здравствуйте, я ваша тётя!»', 'Hello, I’m Your Aunt!'] },
+  { b: 1, img: 'ans', quote: ['— Девочки, а вы случайно не ошиблись?\n— Заходи, дядя! Ну, чего уставился?\n— Извините…', '“Girls, aren’t you in the wrong place?” — “Come in, mister! What are you staring at?” — “Excuse me…”'], ans: ['«Джентльмены удачи»', 'Gentlemen of Fortune'] },
+  { b: 1, img: 'ans', quote: ['«Ну и рожа у тебя, Шарапов!»', '“What a mug you’ve got, Sharapov!”'], ans: ['«Место встречи изменить нельзя»', 'The Meeting Place Cannot Be Changed'] },
+  { b: 1, img: 'ans', quote: ['«Танцуют все!»', '“Everybody dance!”'], ans: ['«Иван Васильевич меняет профессию»', 'Ivan Vasilievich: Back to the Future'] },
+  { b: 2, img: 'q', ans: ['«Бриллиантовая рука» — Семён Семёнович Горбунков', 'The Diamond Arm — Semyon Semyonovich Gorbunkov'] },
+  { b: 2, img: 'q', ans: ['«Морозко» — Марфушенька', 'Jack Frost (Morozko) — Marfushka'] },
+  { b: 2, img: 'q', ans: ['«Двенадцать месяцев» — Падчерица', 'The Twelve Months — the Stepdaughter'] },
+  { b: 2, img: 'q', ans: ['«Девчата» — Тося', 'The Girls — Tosya'] },
+  { b: 2, img: 'q', ans: ['«Чародеи» — Алёна', 'The Magicians — Alyona'] },
+  { b: 3, img: 'q', ans: ['«На Тихорецкую» — Алла Пугачёва', '“To Tikhoretskaya” — Alla Pugacheva (from The Irony of Fate)'] },
+  { b: 3, img: 'q', ans: ['«Пять минут» — Людмила Гурченко', '“Five Minutes” — Lyudmila Gurchenko (from Carnival Night)'] },
+  { b: 3, img: 'q', ans: ['«Звенит январская вьюга» — Нина Бродская', '“The January Blizzard Rings” — Nina Brodskaya (from Ivan Vasilievich)'] },
+  { b: 3, img: 'q', ans: ['«Кабы не было зимы» — Валентина Толкунова', '“If There Were No Winter” — Valentina Tolkunova (from Winter in Prostokvashino)'] },
+  { b: 3, img: 'q', ans: ['«Три белых коня» — Лариса Долина', '“Three White Horses” — Larisa Dolina (from The Magicians)'] },
+];
+const filmImg = k => `films/k${String(k + 1).padStart(2, '0')}.jpg`;
+const filmItems = r => r === 'kult' ? KULT : KADR;
+
+/* ---------- state ---------- */
+const fmState = r => { state.film = state.film || {}; return state.film[r] = state.film[r] || { idx: -1, stage: 'intro', tried: [], wrong: [], team: null, done: false }; };
+let fmRound = 'kult';
+function openFilm(r) { fmRound = r; const S = fmState(r); if (S.done) state.film[r] = null; go('film'); }
+
+function renderFilm() {
+  renderScores($('#fmScores'));
+  const S = fmState(fmRound), body = $('#fmBody');
+  if (S.done) return renderFmEnd(body);
+  if (S.idx < 0) return renderFmIntro(body);
+  renderFmItem(body);
+}
+
+function renderFmIntro(body) {
+  const R = FILM_ROUNDS[fmRound], n = filmItems(fmRound).length;
+  body.innerHTML = `
+  <div class="qcard paper">
+    <h2>${esc(R.ru)}<span class="en">${esc(R.en)}</span></h2>
+    <div class="label" style="margin-top:6px">${esc(R.sub[0])}<span class="en">${esc(R.sub[1])}</span></div>
+    <ul class="rules">
+      <li><b class="n">1</b><div>${fmRound === 'kult' ? 'Ведущая читает вопрос и четыре варианта ответа.' : 'Ведущая показывает кадр или читает фразу.'}
+        <span class="en">${fmRound === 'kult' ? 'The host reads the question and four options.' : 'The host shows a still or reads a quote.'}</span></div></li>
+      <li><b class="n">2</b><div>Кто первый поднял руку — тот и отвечает.<span class="en">Whoever raises a hand first answers.</span></div></li>
+      <li><b class="n">3</b><div>За правильный ответ — <b>конфета</b> на поднос.<span class="en">A right answer earns a candy for your tray.</span></div></li>
+      <li><b class="n">4</b><div>За выкрик — штраф: козочка <b>забирает конфету</b>!<span class="en">Shouting out costs you a candy!</span></div></li>
+    </ul>
+    <div class="label">Всего ${n} ${plural(n, 'задание', 'задания', 'заданий')} · ${n} ${fmRound === 'kult' ? 'questions' : 'tasks'}</div>
+    <div class="center" style="margin-top:22px"><button class="btn" id="fmGo">Начинаем!<small>Let’s start</small></button></div>
+  </div>`;
+  $('#fmGo').onclick = () => { const S = fmState(fmRound); S.idx = 0; S.stage = 'ask'; S.tried = []; S.wrong = []; S.team = null; save(); hop(); jingle(); renderFilm(); };
+  setTimeout(() => say('Руки на стол — и слушаем!', 'Hands on the table — and listen!'), 300);
+}
+
+function fmHeader(S, items) {
+  const head = fmRound === 'kadr' ? `${KADR_BLOCKS[items[S.idx].b].ru} · ${KADR_BLOCKS[items[S.idx].b].en}` : `${FILM_ROUNDS.kult.ru}`;
+  return `<div class="qmeta"><span>${fmRound === 'kult' ? 'Вопрос' : 'Задание'} ${S.idx + 1} из ${items.length} · ${fmRound === 'kult' ? 'Question' : 'Task'} ${S.idx + 1}/${items.length}</span><span>${esc(head)}</span></div>
+    <div class="progress"><i style="width:${((S.idx + (S.stage === 'reveal' ? 1 : 0)) / items.length) * 100}%"></i></div>`;
+}
+function fmPenaltyBar() {
+  return `<div class="penalty"><span>Штраф за выкрик · Shouting penalty:</span>${state.teams.map((t, i) =>
+    `<button class="pen" data-i="${i}" style="--c:${t.color}" title="Забрать конфету / Take a candy" ${t.candies && t.candies.length ? '' : 'disabled'}><span class="d ball">${ini(t)}</span>−1</button>`).join('')}</div>`;
+}
+
+function renderFmItem(body) {
+  const S = fmState(fmRound), items = filmItems(fmRound), it = items[S.idx], reveal = S.stage === 'reveal';
+  let q = '', media = '', opts = '';
+  if (fmRound === 'kult') {
+    q = `<div class="qru">${esc(it.ru)}</div><div class="qen">${esc(it.en)}</div>`;
+    opts = `<div class="opts">${it.o.map((o, i) => { const cls = reveal ? (i === it.a ? 'good' : S.wrong.includes(i) ? 'bad' : 'dim') : (S.wrong.includes(i) ? 'bad' : '');
+      return `<${reveal ? 'div' : 'button'} class="qopt ${cls}" data-i="${i}" ${!reveal && (S.wrong.includes(i) || S.team === null) ? 'disabled' : ''} ${i === it.a ? 'id="fmRight"' : ''}>
+        <b>${i + 1}</b><span>${esc(o[0])}<i>${esc(o[1])}</i></span></${reveal ? 'div' : 'button'}>`; }).join('')}</div>`;
+  } else {
+    const B = KADR_BLOCKS[it.b];
+    q = `<div class="qru" style="text-align:center">${esc(B.q[0])}</div><div class="qen" style="text-align:center">${esc(B.q[1])}</div>`;
+    if (it.quote) media += `<blockquote class="fmquote">${esc(it.quote[0]).replace(/\n/g, '<br>')}<span class="en">${esc(it.quote[1])}</span></blockquote>`;
+    if (it.img === 'q' || reveal) media += `<div class="fmframe ${reveal && it.img === 'ans' ? 'appear' : ''}"><img src="${filmImg(S.idx)}" alt=""></div>`;
+  }
+  const t = S.team !== null ? state.teams[S.team] : null;
+  let action = '';
+  if (reveal) {
+    const w = S.winner !== null && S.winner !== undefined ? state.teams[S.winner] : null;
+    action = `
+      ${fmRound === 'kadr' ? `<div class="fmanswer" id="fmRight"><small>Правильный ответ · Correct answer</small>${esc(it.ans[0])}<span class="en">${esc(it.ans[1])}</span></div>` : ''}
+      <div class="verdict">${w ? `Верно! «${esc(w.name)}» получает конфету` : 'Правильный ответ'}<span class="en">${w ? `${esc(w.name)} win a candy` : 'The right answer'}</span></div>
+      ${it.f ? `<div class="fact"><b>Интересный факт.</b> ${esc(it.f[0])}<span class="en">${esc(it.f[1])}</span></div>` : ''}
+      <div class="center" style="margin-top:18px"><button class="btn gold" id="fmNext">${S.idx >= items.length - 1 ? 'Итоги раунда<small>Round results</small>' : 'Дальше →<small>Next</small>'}</button></div>`;
+  } else if (!t) {
+    const left = state.teams.map((_, i) => i).filter(i => !S.tried.includes(i));
+    action = `<div class="label" style="margin-top:6px">${S.tried.length ? 'Мимо! Кто ещё поднял руку?' : 'Кто первым поднял руку?'}<span class="en">${S.tried.length ? 'Wrong! Who else has a hand up?' : 'Who raised a hand first?'}</span></div>
+      <div class="bidteams">${left.map(i => { const tm = state.teams[i];
+        return `<button class="bidbtn" data-t="${i}" style="--c:${tm.color}"><span class="d ball">${ini(tm)}</span><b>${esc(tm.name)}</b><span>отвечает · answers</span></button>`; }).join('')}</div>
+      <div class="center" style="margin-top:14px"><button class="ghost" id="fmShow">Никто не знает — показать ответ<small>Nobody knows — show the answer</small></button></div>`;
+  } else {
+    action = `<div class="turn small" style="--c:${t.color}"><span class="d ball">${ini(t)}</span>Отвечает «${esc(t.name)}»<span class="en">${esc(t.name)} answers</span></div>
+      ${fmRound === 'kult' ? `<p class="mnote" style="text-align:center">Нажмите вариант, который назвала команда · Tap the option the team chose</p>` :
+        `<div class="center" style="margin-top:14px"><button class="btn gold" id="fmYes">Верно!<small>Correct</small></button><button class="ghost" id="fmNo">Неверно<small>Wrong</small></button></div>`}`;
+  }
+  body.innerHTML = `<div class="qcard paper">${fmHeader(S, items)}${q}${media}${opts}${action}${reveal ? '' : fmPenaltyBar()}</div>`;
+
+  // handlers
+  body.querySelectorAll('.bidbtn[data-t]').forEach(b => b.onclick = () => { S.team = +b.dataset.t; S.tried.push(S.team); save(); bell(988, 0, .3, .1); renderFilm(); });
+  if ($('#fmShow')) $('#fmShow').onclick = () => fmReveal(null);
+  if (fmRound === 'kult' && !reveal && t) body.querySelectorAll('button.qopt').forEach(b => b.onclick = () => {
+    const i = +b.dataset.i; if (i === it.a) return fmReveal(S.team);
+    S.wrong.push(i); fmWrong();
+  });
+  if ($('#fmYes')) $('#fmYes').onclick = () => fmReveal(S.team);
+  if ($('#fmNo')) $('#fmNo').onclick = () => fmWrong();
+  body.querySelectorAll('.pen').forEach(b => b.onclick = () => {
+    const i = +b.dataset.i; takeCandy(i); save(); sad(); bell(220, 0, .5, .12);
+    say(`«${state.teams[i].name}», не выкрикивайте! Минус конфета`, `${state.teams[i].name}, no shouting! Minus one candy`);
+    renderScores($('#fmScores')); b.disabled = !state.teams[i].candies.length;
+    const chip = document.querySelectorAll('#fmScores .chip')[i]; if (chip) { chip.classList.add('lose'); setTimeout(() => chip.classList.remove('lose'), 800); }
+  });
+  if ($('#fmNext')) $('#fmNext').onclick = () => {
+    if (S.idx >= items.length - 1) S.done = true; else { S.idx++; S.stage = 'ask'; S.tried = []; S.wrong = []; S.team = null; S.winner = null; S.awarded = false; }
+    save(); renderFilm(); $('#scr-film').scrollTop = 0;
+  };
+  if (!reveal && !t && !S.tried.length) lookAt = body.querySelector('.qru');
+}
+function fmWrong() {
+  const S = fmState(fmRound);
+  sad(); bell(220, 0, .5, .12); say('Мимо!', 'Wrong!');
+  S.team = null;
+  const left = state.teams.length - S.tried.length;
+  if (left <= 0 || (fmRound === 'kult' && S.wrong.length >= 3)) { save(); return fmReveal(null); }
+  save(); renderFilm();
+}
+function fmReveal(team) {
+  const S = fmState(fmRound);
+  S.stage = 'reveal'; S.winner = team; S.team = null;
+  let won = null;
+  if (!S.awarded && team !== null) { won = giveCandies(team, 1); }
+  S.awarded = true; save(); renderFilm();
+  if (won) {
+    renderScores($('#fmScores'), [], { [team]: 1 });
+    setTimeout(() => { flyCandies($('#fmRight') || $('#fmBody'), team, won, 0, '#fmScores'); fanfare(); confetti(90); hop(); announceTrays(2600); }, 250);
+    say('Правильно!', 'Correct!');
+  } else { say('Вот правильный ответ!', 'Here’s the right answer!'); }
+}
+
+function renderFmEnd(body) {
+  body.innerHTML = `
+  <div class="qcard paper" style="text-align:center">
+    <h2>Спасибо за игру!<span class="en">Thanks for playing!</span></h2>
+    <div class="label" style="margin-top:6px">${fmRound === 'kult' ? 'Впереди финал — так что пока рано расслабляться!' : 'И это только начало — впереди ещё много интересного!'}
+      <span class="en">${fmRound === 'kult' ? 'The final is still ahead — no relaxing yet!' : 'And this is just the beginning!'}</span></div>
+    <div class="trays" id="fmTrays"></div>
+    <div class="center" style="margin-top:16px">
+      <button class="ghost" id="fmAgain">Сыграть ещё раз<small>Play again</small></button>
+      <button class="btn gold" data-go="menu">К раундам →<small>Back to rounds</small></button>
+    </div>
+  </div>`;
+  renderTrays($('#fmTrays'), false);
+  $('#fmAgain').onclick = () => { state.film[fmRound] = null; save(); renderFilm(); };
+  confetti(140); hop(); say('Браво, киноманы!', 'Bravo, film buffs!');
 }
 
 /* ---------- countdown to New Year ---------- */
