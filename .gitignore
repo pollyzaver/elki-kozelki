@@ -1,6 +1,7 @@
 # macOS
 .DS_Store
+Icon?
 
 # reference pictures (not ours, keep them out of the repo)
-*.jpg
-*.jpeg
+/64093fea09eded205f69bd53281c4d4e.jpg
+/a1d7cfac32befaa73f6e822a96bcfb77.jpg
