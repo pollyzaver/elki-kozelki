@@ -818,6 +818,12 @@ function placeGoat() {
     Object.assign(host.style, { left: '6px', top: (innerHeight - h - 8) + 'px', width: w + 'px', height: h + 'px' });
   }
 }
+// keep the goat glued to her slot while the home screen scrolls (mobile)
+let scrollT;
+$('#scr-home').addEventListener('scroll', () => {
+  host.classList.add('no-anim'); placeGoat();
+  clearTimeout(scrollT); scrollT = setTimeout(() => host.classList.remove('no-anim'), 200);
+}, { passive: true });
 addEventListener('resize', () => { host.classList.add('no-anim'); placeGoat(); requestAnimationFrame(() => host.classList.remove('no-anim')); });
 
 /* ---------- speech & reactions ---------- */
@@ -2801,6 +2807,8 @@ function renderFmEnd(body) {
 placeGoat();
 requestAnimationFrame(() => { placeGoat(); host.classList.remove('no-anim'); });
 document.fonts && document.fonts.ready.then(() => { host.classList.add('no-anim'); placeGoat(); requestAnimationFrame(() => host.classList.remove('no-anim')); });
+[400, 1200].forEach(ms => setTimeout(() => { host.classList.add('no-anim'); placeGoat(); requestAnimationFrame(() => host.classList.remove('no-anim')); }, ms));
+addEventListener('load', () => { host.classList.add('no-anim'); placeGoat(); requestAnimationFrame(() => host.classList.remove('no-anim')); });
 setTimeout(() => say('Привет! Я Козочка', "Hi! I'm the New Year Goat"), 900);
 </script>
 </body>
