@@ -410,6 +410,16 @@
   .fmanswer small{display:block;font:700 12px 'PT Sans';letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
   .fmanswer .en{font-family:'PT Sans';font-size:15px;color:var(--ink-2);opacity:1;margin-top:6px}
   .fact b{color:var(--red)}
+  .qopt.picked{background:rgba(189,145,82,.3);border:2px solid var(--gold-d);box-shadow:0 0 0 4px rgba(189,145,82,.2)}
+  .fmguess{display:flex;flex-direction:column;gap:6px;max-width:560px;margin:22px auto 0;font-weight:700;font-size:14px;color:var(--ink-2);text-align:center}
+  .fmguess input{font:700 24px 'PT Sans';text-align:center;padding:12px 14px;border:1px solid rgba(42,28,22,.3);border-radius:10px;background:rgba(255,255,255,.6);color:var(--ink);outline:none}
+  .fmguess input:focus{border-color:var(--gold-d);background:#fff}
+  .fmcompare{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:16px;text-align:center;color:var(--ink);font-size:20px;font-weight:700}
+  .fmcompare small{display:block;font:700 11px 'PT Sans';letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin-bottom:2px}
+  .fmcompare .hint{font-size:15px;padding:6px 14px;border-radius:999px;background:rgba(163,50,42,.1);color:var(--red)}
+  .fmcompare .hint.ok{background:rgba(63,122,82,.15);color:#3f7a52}
+  .fmcompare .hint .en{font-size:12px;opacity:.8}
+  .verdict.no{color:var(--ink-2)}
   .penalty{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:22px;padding-top:14px;border-top:1px dashed rgba(42,28,22,.2);font-size:12.5px;color:var(--ink-2)}
   .pen{display:flex;align-items:center;gap:5px;border:1px solid rgba(163,50,42,.35);background:rgba(163,50,42,.05);color:var(--red);font:700 13px 'PT Sans';padding:3px 10px 3px 3px;border-radius:999px;cursor:pointer}
   .pen .d{width:22px;height:22px;font-size:12px}
@@ -2671,14 +2681,14 @@ function renderFmIntro(body) {
     <ul class="rules">
       <li><b class="n">1</b><div>${fmRound === 'kult' ? 'Ведущая читает вопрос и четыре варианта ответа.' : 'Ведущая показывает кадр или читает фразу.'}
         <span class="en">${fmRound === 'kult' ? 'The host reads the question and four options.' : 'The host shows a still or reads a quote.'}</span></div></li>
-      <li><b class="n">2</b><div>Кто первый поднял руку — тот и отвечает.<span class="en">Whoever raises a hand first answers.</span></div></li>
-      <li><b class="n">3</b><div>За правильный ответ — <b>конфета</b> на поднос.<span class="en">A right answer earns a candy for your tray.</span></div></li>
+      <li><b class="n">2</b><div>Кто первый поднял руку — отвечает. Ведущий вписывает ответ и нажимает «Проверить».<span class="en">First hand up answers. The host enters the answer and presses “Check”.</span></div></li>
+      <li><b class="n">3</b><div>Сайт показывает правильный ответ, а ведущий решает, какой команде дать <b>конфету</b>.<span class="en">The site shows the right answer, and the host decides which team gets a candy.</span></div></li>
       <li><b class="n">4</b><div>За выкрик — штраф: козочка <b>забирает конфету</b>!<span class="en">Shouting out costs you a candy!</span></div></li>
     </ul>
     <div class="label">Всего ${n} ${plural(n, 'задание', 'задания', 'заданий')} · ${n} ${fmRound === 'kult' ? 'questions' : 'tasks'}</div>
     <div class="center" style="margin-top:22px"><button class="btn" id="fmGo">Начинаем!<small>Let’s start</small></button></div>
   </div>`;
-  $('#fmGo').onclick = () => { const S = fmState(fmRound); S.idx = 0; S.stage = 'ask'; S.tried = []; S.wrong = []; S.team = null; save(); hop(); jingle(); renderFilm(); };
+  $('#fmGo').onclick = () => { const S = fmState(fmRound); S.idx = 0; S.stage = 'ask'; S.guess = null; S.winner = null; S.awarded = false; save(); hop(); jingle(); renderFilm(); };
   setTimeout(() => say('Руки на стол — и слушаем!', 'Hands on the table — and listen!'), 300);
 }
 
@@ -2692,13 +2702,27 @@ function fmPenaltyBar() {
     `<button class="pen" data-i="${i}" style="--c:${t.color}" title="Забрать конфету / Take a candy" ${t.candies && t.candies.length ? '' : 'disabled'}><span class="d ball">${ini(t)}</span>−1</button>`).join('')}</div>`;
 }
 
+// rough check of a typed answer against the right one (only a hint — the host decides)
+function fmLooksRight(guess, answer) {
+  const norm = s => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[«»"'“”„.,!?;:()—–\-]/g, ' ').replace(/\s+/g, ' ').trim();
+  const g = norm(guess), a = norm(answer); if (!g) return false;
+  if (a.includes(g) && g.length >= 4) return true;
+  const stop = new Set(['это', 'фильм', 'герой', 'песня', 'другие', 'приключения']);
+  const words = a.split(' ').filter(w => w.length >= 4 && !stop.has(w));
+  return words.some(w => g.includes(w.slice(0, Math.max(4, w.length - 2))));
+}
+
+function fmScrollToAnswer() { setTimeout(() => { const el = $('#fmRight'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120); }
+
 function renderFmItem(body) {
   const S = fmState(fmRound), items = filmItems(fmRound), it = items[S.idx], reveal = S.stage === 'reveal';
+  const kult = fmRound === 'kult';
   let q = '', media = '', opts = '';
-  if (fmRound === 'kult') {
+  if (kult) {
     q = `<div class="qru">${esc(it.ru)}</div><div class="qen">${esc(it.en)}</div>`;
-    opts = `<div class="opts">${it.o.map((o, i) => { const cls = reveal ? (i === it.a ? 'good' : S.wrong.includes(i) ? 'bad' : 'dim') : (S.wrong.includes(i) ? 'bad' : '');
-      return `<${reveal ? 'div' : 'button'} class="qopt ${cls}" data-i="${i}" ${!reveal && (S.wrong.includes(i) || S.team === null) ? 'disabled' : ''} ${i === it.a ? 'id="fmRight"' : ''}>
+    opts = `<div class="opts">${it.o.map((o, i) => {
+      const cls = reveal ? (i === it.a ? 'good' : i === S.guess ? 'bad' : 'dim') : (i === S.guess ? 'picked' : '');
+      return `<${reveal ? 'div' : 'button'} class="qopt ${cls}" data-i="${i}" ${i === it.a ? 'id="fmRight"' : ''}>
         <b>${i + 1}</b><span>${esc(o[0])}<i>${esc(o[1])}</i></span></${reveal ? 'div' : 'button'}>`; }).join('')}</div>`;
   } else {
     const B = KADR_BLOCKS[it.b];
@@ -2706,37 +2730,61 @@ function renderFmItem(body) {
     if (it.quote) media += `<blockquote class="fmquote">${esc(it.quote[0]).replace(/\n/g, '<br>')}<span class="en">${esc(it.quote[1])}</span></blockquote>`;
     if (it.img === 'q' || reveal) media += `<div class="fmframe ${reveal && it.img === 'ans' ? 'appear' : ''}"><img src="${filmImg(S.idx)}" alt=""></div>`;
   }
-  const t = S.team !== null ? state.teams[S.team] : null;
-  let action = '';
-  if (reveal) {
-    const w = S.winner !== null && S.winner !== undefined ? state.teams[S.winner] : null;
-    action = `
-      ${fmRound === 'kadr' ? `<div class="fmanswer" id="fmRight"><small>Правильный ответ · Correct answer</small>${esc(it.ans[0])}<span class="en">${esc(it.ans[1])}</span></div>` : ''}
-      <div class="verdict">${w ? `Верно! «${esc(w.name)}» получает конфету` : 'Правильный ответ'}<span class="en">${w ? `${esc(w.name)} win a candy` : 'The right answer'}</span></div>
-      ${it.f ? `<div class="fact"><b>Интересный факт.</b> ${esc(it.f[0])}<span class="en">${esc(it.f[1])}</span></div>` : ''}
-      <div class="center" style="margin-top:18px"><button class="btn gold" id="fmNext">${S.idx >= items.length - 1 ? 'Итоги раунда<small>Round results</small>' : 'Дальше →<small>Next</small>'}</button></div>`;
-  } else if (!t) {
-    const left = state.teams.map((_, i) => i).filter(i => !S.tried.includes(i));
-    action = `<div class="label" style="margin-top:6px">${S.tried.length ? 'Мимо! Кто ещё поднял руку?' : 'Кто первым поднял руку?'}<span class="en">${S.tried.length ? 'Wrong! Who else has a hand up?' : 'Who raised a hand first?'}</span></div>
-      <div class="bidteams">${left.map(i => { const tm = state.teams[i];
-        return `<button class="bidbtn" data-t="${i}" style="--c:${tm.color}"><span class="d ball">${ini(tm)}</span><b>${esc(tm.name)}</b><span>отвечает · answers</span></button>`; }).join('')}</div>
-      <div class="center" style="margin-top:14px"><button class="ghost" id="fmShow">Никто не знает — показать ответ<small>Nobody knows — show the answer</small></button></div>`;
-  } else {
-    action = `<div class="turn small" style="--c:${t.color}"><span class="d ball">${ini(t)}</span>Отвечает «${esc(t.name)}»<span class="en">${esc(t.name)} answers</span></div>
-      ${fmRound === 'kult' ? `<p class="mnote" style="text-align:center">Нажмите вариант, который назвала команда · Tap the option the team chose</p>` :
-        `<div class="center" style="margin-top:14px"><button class="btn gold" id="fmYes">Верно!<small>Correct</small></button><button class="ghost" id="fmNo">Неверно<small>Wrong</small></button></div>`}`;
-  }
-  body.innerHTML = `<div class="qcard paper">${fmHeader(S, items)}${q}${media}${opts}${action}${reveal ? '' : fmPenaltyBar()}</div>`;
 
-  // handlers
-  body.querySelectorAll('.bidbtn[data-t]').forEach(b => b.onclick = () => { S.team = +b.dataset.t; S.tried.push(S.team); save(); bell(988, 0, .3, .1); renderFilm(); });
-  if ($('#fmShow')) $('#fmShow').onclick = () => fmReveal(null);
-  if (fmRound === 'kult' && !reveal && t) body.querySelectorAll('button.qopt').forEach(b => b.onclick = () => {
-    const i = +b.dataset.i; if (i === it.a) return fmReveal(S.team);
-    S.wrong.push(i); fmWrong();
+  let action = '';
+  if (!reveal) {
+    action = kult
+      ? `<p class="mnote" style="text-align:center">Выберите вариант, который назвали, и нажмите «Проверить»<span class="en">Pick the option that was named, then press “Check”</span></p>`
+      : `<label class="fmguess"><span>Ответ, который назвали · The answer given</span>
+          <input type="text" id="fmGuess" value="${esc(S.guess ?? '')}" placeholder="Впишите ответ… · Type the answer…" autocomplete="off"></label>`;
+    action += `<div class="center" style="margin-top:16px"><button class="btn gold" id="fmCheck" ${kult && S.guess == null ? 'disabled' : ''}>Проверить<small>Check</small></button>
+      <button class="ghost" id="fmShow">Просто показать ответ<small>Just show the answer</small></button></div>`;
+  } else {
+    let verdict = '';
+    if (S.guess != null && S.guess !== '') {
+      const ok = kult ? S.guess === it.a : fmLooksRight(S.guess, it.ans[0]);
+      verdict = kult
+        ? `<div class="verdict ${ok ? '' : 'no'}">${ok ? 'Верно!' : 'Неверно!'}<span class="en">${ok ? 'Correct!' : 'Wrong!'}</span></div>`
+        : `<div class="fmcompare"><div><small>Назвали · Given</small>«${esc(S.guess)}»</div>
+            <div class="hint ${ok ? 'ok' : ''}">${ok ? 'Похоже на правильный ответ' : 'Не похоже на правильный ответ'}<span class="en">${ok ? 'Looks right' : 'Doesn’t look right'} — решает ведущий · the host decides</span></div></div>`;
+    }
+    const w = S.winner != null ? state.teams[S.winner] : null;
+    action = `
+      ${kult ? '' : `<div class="fmanswer" id="fmRight"><small>Правильный ответ · Correct answer</small>${esc(it.ans[0])}<span class="en">${esc(it.ans[1])}</span></div>`}
+      ${verdict}
+      ${S.awarded
+        ? `<div class="verdict">${w ? `Конфета — команде «${esc(w.name)}»` : 'В этот раз без конфеты'}<span class="en">${w ? `${esc(w.name)} get the candy` : 'No candy this time'}</span></div>`
+        : `<div class="label" style="margin-top:14px">Кому засчитать?<span class="en">Who gets the point?</span></div>
+           <div class="bidteams">${state.teams.map((tm, i) => `<button class="bidbtn" data-w="${i}" style="--c:${tm.color}"><span class="d ball">${ini(tm)}</span><b>${esc(tm.name)}</b><span>+1 конфета · candy</span></button>`).join('')}</div>
+           <div class="center" style="margin-top:12px"><button class="ghost" id="fmNobody">Никому<small>Nobody</small></button></div>`}
+      ${it.f ? `<div class="fact"><b>Интересный факт.</b> ${esc(it.f[0])}<span class="en">${esc(it.f[1])}</span></div>` : ''}
+      ${S.awarded ? `<div class="center" style="margin-top:18px"><button class="btn gold" id="fmNext">${S.idx >= items.length - 1 ? 'Итоги раунда<small>Round results</small>' : 'Дальше →<small>Next</small>'}</button></div>` : ''}`;
+  }
+  body.innerHTML = `<div class="qcard paper">${fmHeader(S, items)}${q}${media}${opts}${action}${fmPenaltyBar()}</div>`;
+
+  // ask stage
+  if (!reveal) {
+    if (kult) body.querySelectorAll('button.qopt').forEach(b => b.onclick = () => { S.guess = +b.dataset.i; save(); bell(988, 0, .25, .08); renderFilm(); });
+    else { const inp = $('#fmGuess'); inp.oninput = () => { S.guess = inp.value; save(); }; inp.onkeydown = e => { if (e.key === 'Enter') $('#fmCheck').click(); }; }
+    $('#fmCheck').onclick = () => {
+      if (!kult) S.guess = $('#fmGuess').value.trim();
+      S.stage = 'reveal'; save(); renderFilm(); fmScrollToAnswer();
+      const ok = kult ? S.guess === it.a : fmLooksRight(S.guess, it.ans[0]);
+      if (S.guess === '' || S.guess == null) say('Вот правильный ответ!', 'Here’s the right answer!');
+      else if (ok) { hop(); bell(1318, 0, .5, .1); say(kult ? 'Верно!' : 'Кажется, в точку!', kult ? 'Correct!' : 'Looks spot on!'); }
+      else { sad(); bell(220, 0, .5, .12); say(kult ? 'Мимо!' : 'Хм, кажется, нет…', kult ? 'Wrong!' : 'Hmm, doesn’t look right…'); }
+    };
+    $('#fmShow').onclick = () => { S.guess = null; S.stage = 'reveal'; save(); renderFilm(); fmScrollToAnswer(); say('Вот правильный ответ!', 'Here’s the right answer!'); };
+    lookAt = body.querySelector('.qru');
+  }
+  // reveal stage: host picks who gets the candy
+  body.querySelectorAll('.bidbtn[data-w]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.w; S.winner = i; S.awarded = true; const won = giveCandies(i, 1); save(); renderFilm();
+    renderScores($('#fmScores'), [], { [i]: 1 });
+    setTimeout(() => { flyCandies($('#fmRight') || $('#fmBody'), i, won, 0, '#fmScores'); fanfare(); confetti(90); hop(); announceTrays(2600); }, 200);
+    say(`Конфета — «${state.teams[i].name}»!`, `A candy for ${state.teams[i].name}!`);
   });
-  if ($('#fmYes')) $('#fmYes').onclick = () => fmReveal(S.team);
-  if ($('#fmNo')) $('#fmNo').onclick = () => fmWrong();
+  if ($('#fmNobody')) $('#fmNobody').onclick = () => { S.winner = null; S.awarded = true; save(); renderFilm(); };
   body.querySelectorAll('.pen').forEach(b => b.onclick = () => {
     const i = +b.dataset.i; takeCandy(i); save(); sad(); bell(220, 0, .5, .12);
     say(`«${state.teams[i].name}», не выкрикивайте! Минус конфета`, `${state.teams[i].name}, no shouting! Minus one candy`);
@@ -2744,30 +2792,9 @@ function renderFmItem(body) {
     const chip = document.querySelectorAll('#fmScores .chip')[i]; if (chip) { chip.classList.add('lose'); setTimeout(() => chip.classList.remove('lose'), 800); }
   });
   if ($('#fmNext')) $('#fmNext').onclick = () => {
-    if (S.idx >= items.length - 1) S.done = true; else { S.idx++; S.stage = 'ask'; S.tried = []; S.wrong = []; S.team = null; S.winner = null; S.awarded = false; }
+    if (S.idx >= items.length - 1) S.done = true; else { S.idx++; S.stage = 'ask'; S.guess = null; S.winner = null; S.awarded = false; }
     save(); renderFilm(); $('#scr-film').scrollTop = 0;
   };
-  if (!reveal && !t && !S.tried.length) lookAt = body.querySelector('.qru');
-}
-function fmWrong() {
-  const S = fmState(fmRound);
-  sad(); bell(220, 0, .5, .12); say('Мимо!', 'Wrong!');
-  S.team = null;
-  const left = state.teams.length - S.tried.length;
-  if (left <= 0 || (fmRound === 'kult' && S.wrong.length >= 3)) { save(); return fmReveal(null); }
-  save(); renderFilm();
-}
-function fmReveal(team) {
-  const S = fmState(fmRound);
-  S.stage = 'reveal'; S.winner = team; S.team = null;
-  let won = null;
-  if (!S.awarded && team !== null) { won = giveCandies(team, 1); }
-  S.awarded = true; save(); renderFilm();
-  if (won) {
-    renderScores($('#fmScores'), [], { [team]: 1 });
-    setTimeout(() => { flyCandies($('#fmRight') || $('#fmBody'), team, won, 0, '#fmScores'); fanfare(); confetti(90); hop(); announceTrays(2600); }, 250);
-    say('Правильно!', 'Correct!');
-  } else { say('Вот правильный ответ!', 'Here’s the right answer!'); }
 }
 
 function renderFmEnd(body) {
